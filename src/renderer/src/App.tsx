@@ -1,17 +1,16 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { MainLayout } from './layouts/MainLayout'
-import { ComponentPage } from './pages/ComponentPage'
+import { PAGES, PageId } from './pages/config'
 
-function App() {
-  const [activeTab, setActiveTab] = useState('Component')
+export default function App() {
+  const [activeTab, setActiveTab] = useState<PageId>('Component')
+
+  // Obje içinden bileşeni dinamik olarak çek
+  const ActiveComponent = PAGES[activeTab];
 
   return (
     <MainLayout activeTab={activeTab} setActiveTab={setActiveTab}>
-      {activeTab === 'Component' && <ComponentPage />}
-      {activeTab === 'Api Code' && <div className="text-center text-zinc-500">API Sayfası Yakında...</div>}
-      {activeTab === 'Controller' && <div className="text-center text-zinc-500">Controller Sayfası Yakında...</div>}
+      <ActiveComponent />
     </MainLayout>
   )
 }
-
-export default App
