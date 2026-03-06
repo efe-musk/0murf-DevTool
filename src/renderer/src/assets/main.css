@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Kendi özel stillerin varsa altına ekleyebilirsin */
+body {
+  @apply bg-[#121212] text-white;
+}
